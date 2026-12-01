@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aniversário da Noa Denise - Safári</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cor-primaria: #2d6a4f;
+            --cor-secundaria: #52b788;
+            --cor-fundo: #f4f9f4;
+            --cor-destaque: #d4a373;
+            --cor-texto: #2b2b2b;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: var(--cor-fundo);
+            color: var(--cor-texto);
+            margin: 0;
+            padding: 0;
+            text-align: center;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--cor-primaria), var(--cor-secundaria));
+            color: white;
+            padding: 40px 20px;
+            border-bottom-left-radius: 30px;
+            border-bottom-right-radius: 30px;
+        }
+
+        h1 {
+            font-family: 'Fredoka One', cursive;
+            font-size: 2.8rem;
+            margin: 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        h2 {
+            font-family: 'Fredoka One', cursive;
+            color: var(--cor-primaria);
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            margin: 20px 0;
+            border-radius: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .info-item {
+            background: #e9f5ed;
+            padding: 15px;
+            border-radius: 12px;
+            border: 2px dashed var(--cor-secundaria);
+        }
+
+        .info-item h3 {
+            margin: 0 0 5px 0;
+            color: var(--cor-primaria);
+            font-size: 1.1rem;
+        }
+
+        /* Formulário de RSVP */
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            text-align: left;
+        }
+
+        label {
+            font-weight: 700;
+            color: var(--cor-primaria);
+        }
+
+        input, select, textarea {
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 1rem;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--cor-secundaria);
+            outline: none;
+        }
+
+        button.submit-btn {
+            background-color: var(--cor-destaque);
+            color: white;
+            border: none;
+            padding: 15px;
+            font-size: 1.1rem;
+            font-family: 'Fredoka One', cursive;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        button.submit-btn:hover {
+            background-color: #bc6c25;
+        }
+
+        /* Vídeo */
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 12px;
+            margin-top: 15px;
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* Música Flutuante */
+        .music-control {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--cor-primaria);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 12px 20px;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            font-family: 'Fredoka One', cursive;
+            z-index: 1000;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Música de Fundo -->
+    <audio id="bg-music" loop>
+        <source src="https://www.bensound.com/bensound-music/bensound-ukulele.mp3" type="audio/mp3">
+    </audio>
+    <button class="music-control" onclick="toggleMusic()">🎵 Música: Desligada</button>
+
+    <header>
+        <h1>🦁 O Safári da Noa Denise! 🌿</h1>
+        <p>Embarque nessa aventura selvagem para comemorar nosso aniversário!</p>
+    </header>
+
+    <div class="container">
+
+        <!-- Detalhes da Festa -->
+        <div class="card">
+            <h2>📅 Detalhes da Aventura</h2>
+            <p><strong>Data:</strong> 15 de Outubro de 2026</p>
+            <p><strong>Horário:</strong> 15:00h</p>
+            <p><strong>Local:</strong> Espaço de Festas Floresta Encantada</p>
+        </div>
+
+        <!-- Guia de Tamanhos para Presentes -->
+        <div class="card">
+            <h2>🎁 Guia de Tamanhos da Exploradora</h2>
+            <p>Quer presentear a Noa Denise? Aqui estão os dados e medidas atuais dela para te ajudar:</p>
+            <div class="info-grid">
+                <div class="info-item">
+                    <h3>Idade</h3>
+                    <p>2 Aninhos</p>
+                </div>
+                <div class="info-item">
+                    <h3>Roupa</h3>
+                    <p>Tamanho 2 / M</p>
+                </div>
+                <div class="info-item">
+                    <h3>Calçado (Pé)</h3>
+                    <p>Número 22</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Vídeo de Convite -->
+        <div class="card">
+            <h2>🎬 Recadinho Especial</h2>
+            <p>Assista ao vídeo convite da nossa pequena!</p>
+            <div class="video-container">
+                <!-- Substitua o link do src se quiser colocar outro vídeo -->
+                <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" allowfullscreen></iframe>
+            </div>
+        </div>
+
+        <!-- Confirmação de Presença (RSVP) -->
+        <div class="card">
+            <h2>🐵 Confirme sua Presença</h2>
+            <form id="rsvpForm" onsubmit="enviarPresenca(event)">
+                <label for="nome">Nome Completo (Família):</label>
+                <input type="text" id="nome" required placeholder="Ex: Família Silva">
+
+                <label for="qtd">Número de Pessoas (Adultos e Crianças):</label>
+                <input type="number" id="qtd" min="1" max="10" required placeholder="Ex: 3">
+
+                <label for="status">Vai participar da expedição?</label>
+                <select id="status" required>
+                    <option value="">Selecione...</option>
+                    <option value="Sim">Sim, com certeza!</option>
+                    <option value="Nao">Infelizmente não poderei ir</option>
+                </select>
+
+                <button type="submit" class="submit-btn">Enviar Confirmação</button>
+            </form>
+        </div>
+
+    </div>
+
+    <script>
+        // Função para controlar a música de fundo
+        function toggleMusic() {
+            const music = document.getElementById('bg-music');
+            const button = document.querySelector('.music-control');
+            
+            if (music.paused) {
+                music.play();
+                button.textContent = "🎵 Música: Ligada";
+            } else {
+                music.pause();
+                button.textContent = "🎵 Música: Desligada";
+            }
+        }
+
+        // Função de envio do formulário RSVP
+        function enviarPresenca(event) {
+            event.preventDefault();
+            const nome = document.getElementById('nome').value;
+            const qtd = document.getElementById('qtd').value;
+            const status = document.getElementById('status').value;
+
+            alert(`Obrigado, ${nome}! Sua resposta (${status} - ${qtd} pessoa(s)) foi registrada com sucesso para o Safári da Noa Denise! 🦁🌿`);
+            document.getElementById('rsvpForm').reset();
+        }
+    </script>
+
+</body>
+</html>
